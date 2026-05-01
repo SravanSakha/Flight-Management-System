@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flight Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <i class="fas fa-plane-departure"></i>
+      <span>FMS</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-module="dashboard"><i class="fas fa-chart-pie"></i><span>Dashboard</span></button>
+      <button class="nav-btn" data-module="flights"><i class="fas fa-plane"></i><span>Flights</span></button>
+      <button class="nav-btn" data-module="booking"><i class="fas fa-ticket-alt"></i><span>Booking</span></button>
+      <button class="nav-btn" data-module="passengers"><i class="fas fa-users"></i><span>Passengers</span></button>
+      <button class="nav-btn" data-module="crew"><i class="fas fa-user-tie"></i><span>Crew</span></button>
+      <button class="nav-btn" data-module="admin"><i class="fas fa-cog"></i><span>Admin</span></button>
+    </nav>
+    <div class="sidebar-footer">DBMS Project 2025-26<br><small>Team: Code &amp; Query</small></div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-right">
+        <span id="clock"></span>
+        <div class="avatar"><i class="fas fa-user-circle"></i> Admin</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD MODULE -->
+    <section class="module active" id="module-dashboard">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <i class="fas fa-plane"></i>
+          <div><span id="stat-flights">0</span><label>Total Flights</label></div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-ticket-alt"></i>
+          <div><span id="stat-bookings">0</span><label>Total Bookings</label></div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-users"></i>
+          <div><span id="stat-passengers">0</span><label>Passengers</label></div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-plane-arrival"></i>
+          <div><span id="stat-aircraft">0</span><label>Aircraft</label></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fas fa-chart-bar"></i> Bookings per Flight</h3>
+          <table class="data-table">
+            <thead><tr><th>Flight</th><th>Route</th><th>Booked</th><th>Available</th></tr></thead>
+            <tbody id="dash-bookings-table"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-clock"></i> Recent Bookings</h3>
+          <table class="data-table">
+            <thead><tr><th>Booking ID</th><th>Passenger</th><th>Flight</th><th>Status</th></tr></thead>
+            <tbody id="dash-recent-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLIGHTS MODULE -->
+    <section class="module" id="module-flights">
+      <div class="module-header">
+        <h2>Flight Management</h2>
+        <button class="btn-primary" onclick="openModal('modal-add-flight')"><i class="fas fa-plus"></i> Add Flight</button>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr><th>Flight ID</th><th>Aircraft</th><th>Source</th><th>Destination</th><th>Departure</th><th>Arrival</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="flights-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BOOKING MODULE -->
+    <section class="module" id="module-booking">
+      <div class="module-header">
+        <h2>Booking Management</h2>
+        <button class="btn-primary" onclick="openModal('modal-add-booking')"><i class="fas fa-plus"></i> New Booking</button>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr><th>Booking ID</th><th>Passenger</th><th>Flight</th><th>Route</th><th>Seat</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="bookings-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PASSENGERS MODULE -->
+    <section class="module" id="module-passengers">
+      <div class="module-header"><h2>Passenger Records</h2></div>
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr><th>Passenger ID</th><th>Name</th><th>Gender</th><th>Age</th><th>Contact</th><th>Email</th><th>Bookings</th></tr>
+          </thead>
+          <tbody id="passengers-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CREW MODULE -->
+    <section class="module" id="module-crew">
+      <div class="module-header">
+        <h2>Crew Management</h2>
+        <button class="btn-primary" onclick="openModal('modal-add-crew')"><i class="fas fa-plus"></i> Add Crew</button>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr><th>Crew ID</th><th>Name</th><th>Position</th><th>Assigned Flight</th><th>Route</th></tr>
+          </thead>
+          <tbody id="crew-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADMIN MODULE -->
+    <section class="module" id="module-admin">
+      <div class="module-header"><h2>Admin Panel</h2></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fas fa-database"></i> Aircraft Registry</h3>
+          <table class="data-table">
+            <thead><tr><th>Aircraft ID</th><th>Model</th><th>Capacity</th></tr></thead>
+            <tbody id="aircraft-table"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-seat"></i> Seat Availability</h3>
+          <table class="data-table">
+            <thead><tr><th>Flight</th><th>Route</th><th>Capacity</th><th>Booked</th><th>Available</th></tr></thead>
+            <tbody id="seat-avail-table"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card mt">
+        <h3><i class="fas fa-download"></i> Export SQL Schema</h3>
+        <p style="color:var(--muted); margin-bottom:1rem;">Download the normalized database schema as a .sql file.</p>
+        <button class="btn-primary" onclick="downloadSQL()"><i class="fas fa-file-code"></i> Download schema.sql</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: Add Flight -->
+  <div class="modal-overlay" id="modal-add-flight">
+    <div class="modal">
+      <div class="modal-header"><h3>Add New Flight</h3><button onclick="closeModal('modal-add-flight')"><i class="fas fa-times"></i></button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group"><label>Aircraft</label>
+            <select id="f-aircraft"></select>
+          </div>
+          <div class="form-group"><label>Source</label><input type="text" id="f-source" placeholder="e.g. Delhi"/></div>
+          <div class="form-group"><label>Destination</label><input type="text" id="f-dest" placeholder="e.g. Mumbai"/></div>
+          <div class="form-group"><label>Departure</label><input type="datetime-local" id="f-dep"/></div>
+          <div class="form-group"><label>Arrival</label><input type="datetime-local" id="f-arr"/></div>
+          <div class="form-group"><label>Status</label>
+            <select id="f-status">
+              <option>On Time</option><option>Delayed</option><option>Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary full-width" onclick="addFlight()">Add Flight</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Booking -->
+  <div class="modal-overlay" id="modal-add-booking">
+    <div class="modal">
+      <div class="modal-header"><h3>New Booking</h3><button onclick="closeModal('modal-add-booking')"><i class="fas fa-times"></i></button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group"><label>Flight</label><select id="b-flight"></select></div>
+          <div class="form-group"><label>Full Name</label><input type="text" id="b-name" placeholder="Full Name"/></div>
+          <div class="form-group"><label>Gender</label>
+            <select id="b-gender"><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select>
+          </div>
+          <div class="form-group"><label>Age</label><input type="number" id="b-age" min="1" max="120"/></div>
+          <div class="form-group"><label>Contact No</label><input type="text" id="b-contact" placeholder="+91 XXXXXXXXXX"/></div>
+          <div class="form-group"><label>Email</label><input type="email" id="b-email" placeholder="email@example.com"/></div>
+        </div>
+        <button class="btn-primary full-width" onclick="addBooking()">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Crew -->
+  <div class="modal-overlay" id="modal-add-crew">
+    <div class="modal">
+      <div class="modal-header"><h3>Add Crew Member</h3><button onclick="closeModal('modal-add-crew')"><i class="fas fa-times"></i></button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group"><label>Name</label><input type="text" id="c-name" placeholder="Full Name"/></div>
+          <div class="form-group"><label>Position</label>
+            <select id="c-position">
+              <option>Pilot</option><option>Co-Pilot</option><option>Flight Attendant</option><option>Engineer</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Assigned Flight</label><select id="c-flight"></select></div>
+        </div>
+        <button class="btn-primary full-width" onclick="addCrew()">Add Crew</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
